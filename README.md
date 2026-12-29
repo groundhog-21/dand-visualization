@@ -1,12 +1,20 @@
 # Data Analysis - Visualization
 
+## Data source and license
+
+This project contains information from the [Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset), compiled and cleaned by Maharshi Pandya using Python and the Spotify Web API. The database is available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Copyright in individual contents remains with the original authors.
+
+See the [data dictionary](DATA_DICTIONARY.md) for all 20 fields, units and interpretation notes.
+
+## Getting started
+
 Start with [the project checklist](TODO.md). Keep cleaned files in starter/data/processed, optional chart exports in starter/figures and the final ZIP in submission.
 
-Open the .code-workspace file in VS Code. For both notebooks select Python Environments and choose the project .venv (Python 3.12.10). Run each notebook from the top with starter as the working directory.
+Open the project folder in VS Code. For both notebooks select Python Environments and choose the project .venv (Python 3.12.10). Run each notebook from the top with starter as the working directory.
 
-These local outlines follow the instructions in Project Documentation. The Udacity template ZIP was unavailable. Compare the section questions with the official templates before submission.
+The official templates are stored locally in Project Documentation/Udacity Templates. The classroom calls Part II a slide deck. Use starter/Part_II_explanatory.ipynb as the working copy for the explanatory analysis.
 
-1. Choose a dataset and put the source file in starter/data/raw. Record its URL and any sampling decisions. The course suggests Ford GoBike, flights, Prosper loans or PISA and allows other sources.
+1. Download [Spotify Tracks](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset/data) and place dataset.csv in starter/data/raw without modifying it.
 2. In Part I, complete all seven visualizations. State assumptions, ask a question before each chart and record observations afterward. Preserve ordinal order, address overplotting and annotate useful values.
 3. In Part II, develop one story with 3–5 questions and polished figures from Part I. Duplicate a finding section if needed. Include titles, units, labels, ticks, scales and legends. Remove prompts and review against the rubric.
 4. Restart each kernel, run all cells and save outputs. Use meaningful names, four spaces, comments and documented functions for repeated work. Record any feedback and revisions.
