@@ -1,0 +1,52 @@
+# The Anatomy of a Hit | Apply after sns.set_theme() in both notebooks.
+
+# Figure
+figure.figsize: 12, 7
+figure.dpi: 100.0
+figure.facecolor: white
+figure.autolayout: False
+figure.titlesize: 12
+figure.titleweight: bold
+
+# Fonts
+font.family: Inter
+font.sans-serif: Inter, Arial, DejaVu Sans
+font.size: 12.0
+axes.titlesize: 12.0
+axes.titleweight: bold
+axes.labelsize: 12.0
+xtick.labelsize: 11.0
+ytick.labelsize: 11.0
+
+# Axes
+axes.spines.top: True
+axes.spines.right: True
+axes.grid: True
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['0173b2', 'de8f05', '029e73', 'd55e00', 'cc78bc', 'ca9161', 'fbafe4', '949494', 'ece133', '56b4e9'])
+axes.titlepad: 25
+
+# Grid
+grid.color: .8
+grid.linestyle: -
+grid.linewidth: 1.0
+
+# Lines and markers
+lines.linewidth: 1.5
+lines.markersize: 6.0
+
+# Ticks
+xtick.direction: out
+ytick.direction: out
+xtick.major.size: 6.0
+ytick.major.size: 6.0
+
+# Legend
+legend.frameon: True
+legend.fontsize: 11.0
+
+# Patch
+patch.edgecolor: white
+patch.force_edgecolor: True
+
+# Keep annotation offsets, reference lines and footnote margins in each plot.
