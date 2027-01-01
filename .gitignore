@@ -23,7 +23,5 @@ Desktop.ini
 *.tmp
 *.bak
 *~
-# Local data, figures and submission packages
-/starter/figures/
-/submission/
+# Local data
 /TODO.md
