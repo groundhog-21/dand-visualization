@@ -4,6 +4,16 @@ This project contains information from the [Spotify Tracks Dataset](https://www.
 
 The local file `starter/data/raw/dataset.csv` contains 114,000 rows and 89,741 distinct track IDs. Each row associates a track with a genre. The unnamed first column is a saved row index, excluded from the 20 fields below. Types and observed values come from this CSV. Definitions follow Spotify’s [track metadata](https://developer.spotify.com/documentation/web-api/reference/get-track) and [audio features](https://developer.spotify.com/documentation/web-api/reference/get-audio-features).
 
+## Provenance and file integrity
+
+[Kaggle’s version history](https://www.kaggle.com/api/v1/datasets/view/maharshipandya/-spotify-tracks-dataset) records the initial release (version 1) on October 22, 2022. The exact dates of the Spotify API requests are unknown. The local CSV matches the CSV extracted from Kaggle’s version 1 archive.
+
+SHA-256 of the extracted `dataset.csv` (20,118,244 bytes)
+
+```text
+B202FA49909B2D5CEF71A04B1D21243CFEB36414535F2CA9272AA646721177BD
+```
+
 ## Track and release information
 
 | Field | Type | Observed values or units | Interpretation |
@@ -13,7 +23,7 @@ The local file `starter/data/raw/dataset.csv` contains 114,000 rows and 89,741 d
 | `album_name` | Text | Release title | Name of the album or release containing the track. |
 | `track_name` | Text | Track title | Display name. Titles can repeat across artists and versions. |
 | `popularity` | Integer | 0–100 | Spotify’s score at collection. Higher values indicate greater popularity. See [how Spotify scores popularity](#how-spotify-scores-popularity). |
-| `duration_ms` | Integer | 0–5,237,295 ms | Track length. Divide by 60,000 for minutes. Inspect zero and unusually long durations. |
+| `duration_ms` | Integer | 0–5,237,295 ms | Track length. Divide by 60,000 for minutes. One distinct track has a recorded duration of zero. It remains in the first interval (0 to under 1 minute). |
 | `explicit` | Boolean | True, False | True indicates explicit lyrics. False can include unknown status. |
 | `track_genre` | Text | 114 labels | Genre assigned to this row. Categories overlap and each has 1,000 raw rows, so counts cannot establish genre prevalence on Spotify. |
 
@@ -44,9 +54,11 @@ All seven scores use a 0–1 scale. The table shows the actual minimum and maxim
 | `key` | Integer category | 0–11 | Pitch class in chromatic order from C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯ through B. Zero denotes C. |
 | `mode` | Integer category | 0, 1 | Minor = 0 and major = 1. |
 | `loudness` | Float | −49.531 to 4.532 dB | Overall track loudness in decibels. Larger values mean louder audio. |
-| `tempo` | Float | 0–243.372 BPM | Estimated beats per minute. Investigate zero before interpreting it as a musical tempo. |
+| `tempo` | Float | 0–243.372 BPM | Estimated beats per minute. The correlation analysis retains 157 distinct tracks with a recorded tempo of zero. The file does not establish whether these represent failed estimates. |
 | `time_signature` | Integer category | 0, 1, 3, 4, 5 | Estimated beats per bar. Spotify documents 3–7. Treat 0 and 1 as unresolved until checked. The denominator is not supplied. |
 
 ## Counting tracks
 
-For overall audio comparisons, count each track ID once after checking that its audio values agree. For within-genre comparisons, count each track once per genre. A track can then contribute to multiple groups. Document any rule for inconsistent popularity values before using that field.
+Overall comparisons keep the first row in CSV order for each `track_id`. For 720 track IDs, popularity varies across rows, so this choice determines the score used. CSV order does not establish which observation was most recent.
+
+Genre comparisons keep the last occurrence of each `track_id` and `track_genre` pair. A track can contribute to several genres but only once within each genre.

@@ -1,7 +1,7 @@
 .venv/
 .ipynb_checkpoints/
 __pycache__/
-starter/Data/
+/starter/data/
 *.pdf
 .vscode/*
 !.vscode/settings.json
@@ -26,3 +26,4 @@ Desktop.ini
 # Local data, figures and submission packages
 /starter/figures/
 /submission/
+/TODO.md
