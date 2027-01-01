@@ -8,7 +8,7 @@ See the [data dictionary](DATA_DICTIONARY.md) for all 20 fields, units and inter
 
 ## Getting started
 
-Start with [the project checklist](TODO.md). Keep cleaned files in starter/data/processed, optional chart exports in starter/figures and the final ZIP in submission.
+Start with [the project checklist](TODO.md). Keep cleaned files in starter/data/processed and optional chart exports in starter/figures.
 
 Open the project folder in VS Code. For both notebooks select Python Environments and choose the project .venv (Python 3.12.10). Run each notebook from the top with starter as the working directory.
 
@@ -22,7 +22,7 @@ The official templates are stored locally in Project Documentation/Udacity Templ
 
     .\.venv\Scripts\python.exe -m nbconvert --to html starter/Part_I_exploration.ipynb starter/Part_II_explanatory.ipynb
 
-Review both HTML files and ZIP the notebooks, exports and necessary data or retrieval instructions for local submission. Exclude the virtual environment.
+Review both HTML exports locally. Include them alongside their notebooks in the [GitHub repository](https://github.com/groundhog-21/dand-visualization). Use the Kaggle download instructions above to reproduce the analysis.
 
 ## Environment and typography
 
